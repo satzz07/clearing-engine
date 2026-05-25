@@ -1,29 +1,38 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Creates a local Git repository in the current folder and points it to:
-#   https://github.com/satzz07/clearing-engine.git
+# Per-repository Git setup for this folder only.
+# This keeps other repositories, such as ~/git/coligo, unchanged.
 #
-# Notes:
-# - This script does NOT create the GitHub repository automatically.
-# - Create the empty GitHub repo first at:
-#   https://github.com/new
-#   Owner: satzz07
-#   Repository name: clearing-engine
-# - Then run this script from the project root:
-#   bash setup_git_repo.sh
+# What this script configures only in the current repository:
+# - git user.name
+# - git user.email
+# - remote origin -> github.com/satzz07/clearing-engine
 #
-# What it does:
-# 1. Verifies git is installed
-# 2. Initializes this folder as a git repository on branch main (if needed)
-# 3. Adds/updates the origin remote to GitHub
-# 4. Stages all files
-# 5. Creates an initial commit (if there is no commit yet)
-# 6. Prints the push command to run manually
+# What this script does NOT change:
+# - global ~/.gitconfig
+# - any other repository config
+# - credentials for other hosts such as github.ibm.com
+#
+# Recommended authentication:
+# - Use GitHub CLI: gh auth login
+#   or
+# - Use a GitHub Personal Access Token over HTTPS
+#
+# Before running:
+# 1. Create the empty repo on GitHub:
+#    https://github.com/new
+#    Owner: satzz07
+#    Repo: clearing-engine
+# 2. Update GIT_USER_EMAIL below to your GitHub email
+# 3. Run from this project root:
+#    bash setup_git_repo.sh
 
 REPO_URL="https://github.com/satzz07/clearing-engine.git"
+GIT_USER_NAME="satzz07"
+GIT_USER_EMAIL="asatvik5@gmail.com"
 
-echo "==> Checking Git installation"
+echo "==> Checking Git"
 git --version
 
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -33,9 +42,17 @@ else
   git init -b main
 fi
 
+echo "==> Setting repository-local Git identity"
+git config --local user.name "$GIT_USER_NAME"
+git config --local user.email "$GIT_USER_EMAIL"
+
+echo "==> Verifying repository-local Git identity"
+echo "user.name  = $(git config --local --get user.name)"
+echo "user.email = $(git config --local --get user.email)"
+
 CURRENT_BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || echo main)"
 if [ "$CURRENT_BRANCH" != "main" ]; then
-  echo "==> Switching branch to 'main'"
+  echo "==> Renaming current branch to 'main'"
   git branch -M main
 fi
 
@@ -57,19 +74,38 @@ if git rev-parse HEAD >/dev/null 2>&1; then
   if git diff --cached --quiet; then
     echo "==> No staged changes to commit"
   else
-    echo "==> Creating commit"
+    echo "==> Creating commit using repository-local identity"
     git commit -m "Initial commit"
   fi
 else
-  echo "==> Creating initial commit"
+  echo "==> Creating initial commit using repository-local identity"
   git commit -m "Initial commit"
 fi
 
-echo
-echo "Repository is configured to point to:"
-echo "  $REPO_URL"
-echo
-echo "Next step:"
-echo "  git push -u origin main"
+cat <<'EOF'
+
+==> Authentication note
+
+To authenticate this repository to github.com as satzz07 without affecting github.ibm.com:
+
+Option A: GitHub CLI recommended
+  gh auth login --hostname github.com
+
+Option B: HTTPS with personal access token
+  git push -u origin main
+  # Git will prompt for:
+  # Username: satzz07
+  # Password: use a GitHub Personal Access Token, not your account password
+
+Optional per-repo credential isolation:
+  You can store credentials separately for this repo by running:
+    git config --local credential.helper store
+  Then the token used for this repo will be stored and reused for this repo's host operations.
+
+Repository points to:
+  https://github.com/satzz07/clearing-engine.git
+
+This script only changes .git/config in the current folder.
+EOF
 
 # Made with Bob
