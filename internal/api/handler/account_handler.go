@@ -7,17 +7,16 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"github.com/satzz07/clearing-engine/internal/models"
-	"github.com/satzz07/clearing-engine/internal/store"
 )
 
 // AccountHandler handles account-related HTTP requests
 type AccountHandler struct {
-	accountStore *store.AccountStore
-	ledgerStore  *store.LedgerStore
+	accountStore AccountStore
+	ledgerStore  LedgerStore
 }
 
 // NewAccountHandler creates a new account handler
-func NewAccountHandler(accountStore *store.AccountStore, ledgerStore *store.LedgerStore) *AccountHandler {
+func NewAccountHandler(accountStore AccountStore, ledgerStore LedgerStore) *AccountHandler {
 	return &AccountHandler{
 		accountStore: accountStore,
 		ledgerStore:  ledgerStore,

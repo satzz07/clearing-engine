@@ -7,6 +7,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/satzz07/clearing-engine/internal/models"
 	"github.com/shopspring/decimal"
 )
@@ -88,7 +89,7 @@ func (os *OrderStore) UpdateFilledQuantity(ctx context.Context, tx pgx.Tx, order
 		WHERE id = $3
 	`
 
-	var result pgx.CommandTag
+	var result pgconn.CommandTag
 	var err error
 
 	if tx != nil {

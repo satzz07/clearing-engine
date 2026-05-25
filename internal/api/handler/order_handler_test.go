@@ -255,14 +255,28 @@ func (m *MockOrderStore) GetByID(ctx context.Context, id uuid.UUID) (*models.Ord
 	return order, nil
 }
 
+func (m *MockOrderStore) ListByAccount(ctx context.Context, accountID uuid.UUID) ([]models.Order, error) {
+	orders := make([]models.Order, 0)
+	for _, order := range m.orders {
+		if order.AccountID == accountID {
+			orders = append(orders, *order)
+		}
+	}
+	return orders, nil
+}
+
 // Mock TradeStore
 type MockTradeStore struct {
-	trades map[uuid.UUID][]models.Trade
+	trades            map[uuid.UUID][]models.Trade
+	tradesMap         map[uuid.UUID]*models.Trade
+	tradeCount        int64
+	pendingTradeCount int64
 }
 
 func NewMockTradeStore() *MockTradeStore {
 	return &MockTradeStore{
-		trades: make(map[uuid.UUID][]models.Trade),
+		trades:    make(map[uuid.UUID][]models.Trade),
+		tradesMap: make(map[uuid.UUID]*models.Trade),
 	}
 }
 
@@ -272,6 +286,46 @@ func (m *MockTradeStore) ListByOrder(ctx context.Context, orderID uuid.UUID) ([]
 		return []models.Trade{}, nil
 	}
 	return trades, nil
+}
+
+func (m *MockTradeStore) GetByID(ctx context.Context, id uuid.UUID) (*models.Trade, error) {
+	trade, exists := m.tradesMap[id]
+	if !exists {
+		return nil, models.ErrTradeNotFound
+	}
+	return trade, nil
+}
+
+func (m *MockTradeStore) GetTradeCount(ctx context.Context) (int64, error) {
+	return m.tradeCount, nil
+}
+
+func (m *MockTradeStore) GetPendingTradeCount(ctx context.Context) (int64, error) {
+	return m.pendingTradeCount, nil
+}
+
+func (m *MockTradeStore) ListBySymbol(ctx context.Context, symbol string, status *models.TradeStatus) ([]models.Trade, error) {
+	result := make([]models.Trade, 0)
+	for _, trade := range m.tradesMap {
+		if trade.Symbol != symbol {
+			continue
+		}
+		if status != nil && trade.Status != *status {
+			continue
+		}
+		result = append(result, *trade)
+	}
+	return result, nil
+}
+
+func (m *MockTradeStore) GetPendingTrades(ctx context.Context) ([]models.Trade, error) {
+	result := make([]models.Trade, 0)
+	for _, trade := range m.tradesMap {
+		if trade.Status == models.TradeStatusPending {
+			result = append(result, *trade)
+		}
+	}
+	return result, nil
 }
 
 // Mock MatchingEngine
@@ -295,6 +349,10 @@ func (m *MockMatchingEngine) GetOrderBookDepth(ctx context.Context, symbol strin
 		Bids:   []models.PriceLevel{},
 		Asks:   []models.PriceLevel{},
 	}, nil
+}
+
+func (m *MockMatchingEngine) GetActiveOrderBookCount() int {
+	return 0
 }
 
 // Made with Bob

@@ -265,35 +265,4 @@ func (m *MockTradeStore) SetPendingTradeCount(count int64) {
 	m.pendingTradeCount = count
 }
 
-func (m *MockTradeStore) GetByID(ctx context.Context, id uuid.UUID) (*models.Trade, error) {
-	if m.tradesMap == nil {
-		return nil, models.ErrTradeNotFound
-	}
-	trade, exists := m.tradesMap[id]
-	if !exists {
-		return nil, models.ErrTradeNotFound
-	}
-	return trade, nil
-}
-
-func (m *MockTradeStore) GetTradeCount(ctx context.Context) (int64, error) {
-	return m.tradeCount, nil
-}
-
-func (m *MockTradeStore) GetPendingTradeCount(ctx context.Context) (int64, error) {
-	return m.pendingTradeCount, nil
-}
-
-// Add fields to MockTradeStore
-type MockTradeStore struct {
-	trades            map[uuid.UUID][]models.Trade
-	tradesMap         map[uuid.UUID]*models.Trade
-	tradeCount        int64
-	pendingTradeCount int64
-}
-
-func (m *MockTradeStore) ListByTrade(ctx context.Context, tradeID uuid.UUID) ([]models.LedgerEntry, error) {
-	return []models.LedgerEntry{}, nil
-}
-
 // Made with Bob

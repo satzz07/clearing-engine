@@ -225,6 +225,16 @@ func (m *MockAccountStore) GetByID(ctx context.Context, id uuid.UUID) (*models.A
 	return account, nil
 }
 
+func (m *MockAccountStore) ListByOwner(ctx context.Context, owner string) ([]models.Account, error) {
+	accounts := make([]models.Account, 0)
+	for _, account := range m.accounts {
+		if account.Owner == owner {
+			accounts = append(accounts, *account)
+		}
+	}
+	return accounts, nil
+}
+
 type MockLedgerStore struct {
 	entries map[uuid.UUID][]models.LedgerEntry
 }
@@ -251,6 +261,10 @@ func (m *MockLedgerStore) ListByAccount(ctx context.Context, accountID uuid.UUID
 		Page:    page,
 		Limit:   limit,
 	}, nil
+}
+
+func (m *MockLedgerStore) ListByTrade(ctx context.Context, tradeID uuid.UUID) ([]models.LedgerEntry, error) {
+	return []models.LedgerEntry{}, nil
 }
 
 // Made with Bob

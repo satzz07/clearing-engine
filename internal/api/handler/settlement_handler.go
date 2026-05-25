@@ -7,24 +7,22 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"github.com/satzz07/clearing-engine/internal/models"
-	"github.com/satzz07/clearing-engine/internal/settlement"
-	"github.com/satzz07/clearing-engine/internal/store"
 )
 
 // SettlementHandler handles settlement-related HTTP requests
 type SettlementHandler struct {
-	settlementService *settlement.Service
-	tradeStore        *store.TradeStore
-	ledgerStore       *store.LedgerStore
-	orderStore        *store.OrderStore
+	settlementService SettlementService
+	tradeStore        TradeStore
+	ledgerStore       LedgerStore
+	orderStore        OrderStore
 }
 
 // NewSettlementHandler creates a new settlement handler
 func NewSettlementHandler(
-	settlementService *settlement.Service,
-	tradeStore *store.TradeStore,
-	ledgerStore *store.LedgerStore,
-	orderStore *store.OrderStore,
+	settlementService SettlementService,
+	tradeStore TradeStore,
+	ledgerStore LedgerStore,
+	orderStore OrderStore,
 ) *SettlementHandler {
 	return &SettlementHandler{
 		settlementService: settlementService,

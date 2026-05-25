@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 
 	"github.com/gin-gonic/gin"
+	"github.com/jackc/pgx/v5/pgxpool"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"github.com/satzz07/clearing-engine/internal/api/handler"
@@ -132,8 +133,8 @@ func (m *MockDBStore) Health(ctx context.Context) error {
 	return nil
 }
 
-func (m *MockDBStore) Stats() interface{} {
-	return struct{}{}
+func (m *MockDBStore) Stats() *pgxpool.Stat {
+	return &pgxpool.Stat{}
 }
 
 // Made with Bob

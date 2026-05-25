@@ -8,6 +8,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/satzz07/clearing-engine/internal/models"
 )
 
@@ -128,7 +129,7 @@ func (ts *TradeStore) UpdateStatus(ctx context.Context, tx pgx.Tx, tradeID uuid.
 		WHERE id = $3
 	`
 
-	var result pgx.CommandTag
+	var result pgconn.CommandTag
 	var err error
 
 	if tx != nil {

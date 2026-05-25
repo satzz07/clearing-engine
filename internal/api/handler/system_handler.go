@@ -5,26 +5,24 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/satzz07/clearing-engine/internal/engine"
 	"github.com/satzz07/clearing-engine/internal/models"
-	"github.com/satzz07/clearing-engine/internal/store"
 )
 
 // SystemHandler handles system-related HTTP requests
 type SystemHandler struct {
-	dbStore        *store.Store
-	orderStore     *store.OrderStore
-	tradeStore     *store.TradeStore
-	matchingEngine *engine.MatchingEngine
+	dbStore        DBStore
+	orderStore     OrderStore
+	tradeStore     TradeStore
+	matchingEngine MatchingEngine
 	startTime      time.Time
 }
 
 // NewSystemHandler creates a new system handler
 func NewSystemHandler(
-	dbStore *store.Store,
-	orderStore *store.OrderStore,
-	tradeStore *store.TradeStore,
-	matchingEngine *engine.MatchingEngine,
+	dbStore DBStore,
+	orderStore OrderStore,
+	tradeStore TradeStore,
+	matchingEngine MatchingEngine,
 ) *SystemHandler {
 	return &SystemHandler{
 		dbStore:        dbStore,

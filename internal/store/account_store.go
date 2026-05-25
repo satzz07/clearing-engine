@@ -7,6 +7,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/satzz07/clearing-engine/internal/models"
 	"github.com/shopspring/decimal"
 )
@@ -118,7 +119,7 @@ func (as *AccountStore) UpdateBalance(ctx context.Context, tx pgx.Tx, accountID 
 		WHERE id = $2
 	`
 
-	var result pgx.CommandTag
+	var result pgconn.CommandTag
 	var err error
 
 	if tx != nil {

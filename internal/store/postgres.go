@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -93,7 +94,7 @@ func (s *Store) Stats() *pgxpool.Stat {
 }
 
 // BeginTx starts a new transaction
-func (s *Store) BeginTx(ctx context.Context) (pgxpool.Tx, error) {
+func (s *Store) BeginTx(ctx context.Context) (pgx.Tx, error) {
 	return s.pool.Begin(ctx)
 }
 

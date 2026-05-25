@@ -7,6 +7,8 @@ import (
 	"github.com/google/uuid"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"github.com/satzz07/clearing-engine/internal/models"
+	"github.com/shopspring/decimal"
 )
 
 func TestModels(t *testing.T) {
@@ -40,7 +42,7 @@ var _ = Describe("Models", func() {
 
 			It("should return zero when fully filled", func() {
 				order.FilledQty = decimal.NewFromFloat(1.0)
-				Expect(order.RemainingQuantity()).To(Equal(decimal.Zero))
+				Expect(order.RemainingQuantity().Equal(decimal.Zero)).To(BeTrue())
 			})
 		})
 

@@ -5,23 +5,21 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"github.com/satzz07/clearing-engine/internal/engine"
 	"github.com/satzz07/clearing-engine/internal/models"
-	"github.com/satzz07/clearing-engine/internal/store"
 )
 
 // OrderHandler handles order-related HTTP requests
 type OrderHandler struct {
-	orderStore     *store.OrderStore
-	tradeStore     *store.TradeStore
-	matchingEngine *engine.MatchingEngine
+	orderStore     OrderStore
+	tradeStore     TradeStore
+	matchingEngine MatchingEngine
 }
 
 // NewOrderHandler creates a new order handler
 func NewOrderHandler(
-	orderStore *store.OrderStore,
-	tradeStore *store.TradeStore,
-	matchingEngine *engine.MatchingEngine,
+	orderStore OrderStore,
+	tradeStore TradeStore,
+	matchingEngine MatchingEngine,
 ) *OrderHandler {
 	return &OrderHandler{
 		orderStore:     orderStore,
@@ -52,7 +50,7 @@ func (h *OrderHandler) CreateOrder(c *gin.Context) {
 		Type:      req.Type,
 		Price:     req.Price,
 		Quantity:  req.Quantity,
-		FilledQty: req.Price.Zero(),
+		FilledQty: req.Quantity.Sub(req.Quantity),
 		Status:    models.OrderStatusOpen,
 	}
 
