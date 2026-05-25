@@ -4,31 +4,35 @@ set -euo pipefail
 # Per-repository Git setup for this folder only.
 # This keeps other repositories, such as ~/git/coligo, unchanged.
 #
+# Why this script uses SSH:
+# Your global ~/.gitconfig rewrites https://github.com/... to git@github.com:...
+# via:
+#   url.git@github.com:.insteadof https://github.com/
+# Because of that, HTTPS remotes to github.com are automatically converted to SSH.
+# To avoid changing global config and avoid impacting github.ibm.com, this repository
+# should explicitly use SSH with the satzz07 GitHub account.
+#
 # What this script configures only in the current repository:
 # - git user.name
 # - git user.email
-# - remote origin -> github.com/satzz07/clearing-engine
+# - remote origin -> git@github.com:satzz07/clearing-engine.git
 #
 # What this script does NOT change:
 # - global ~/.gitconfig
 # - any other repository config
-# - credentials for other hosts such as github.ibm.com
-#
-# Recommended authentication:
-# - Use GitHub CLI: gh auth login
-#   or
-# - Use a GitHub Personal Access Token over HTTPS
+# - github.ibm.com settings
 #
 # Before running:
 # 1. Create the empty repo on GitHub:
 #    https://github.com/new
 #    Owner: satzz07
 #    Repo: clearing-engine
-# 2. Update GIT_USER_EMAIL below to your GitHub email
-# 3. Run from this project root:
+# 2. Add your GitHub.com SSH key to the satzz07 account
+# 3. Update GIT_USER_EMAIL below to your GitHub email
+# 4. Run from this project root:
 #    bash setup_git_repo.sh
 
-REPO_URL="https://github.com/satzz07/clearing-engine.git"
+REPO_URL="git@github.com:satzz07/clearing-engine.git"
 GIT_USER_NAME="satzz07"
 GIT_USER_EMAIL="asatvik5@gmail.com"
 
@@ -84,26 +88,28 @@ fi
 
 cat <<'EOF'
 
-==> Authentication note
+==> Important
 
-To authenticate this repository to github.com as satzz07 without affecting github.ibm.com:
+Your global config contains:
+  url.git@github.com:.insteadof https://github.com/
+So github.com remotes are forced to SSH globally.
 
-Option A: GitHub CLI recommended
-  gh auth login --hostname github.com
+That does NOT affect github.ibm.com unless you change the IBM rewrite rule.
+This script does not modify ~/.gitconfig at all.
 
-Option B: HTTPS with personal access token
-  git push -u origin main
-  # Git will prompt for:
-  # Username: satzz07
-  # Password: use a GitHub Personal Access Token, not your account password
+For this repository to push successfully to github.com as satzz07:
+1. Ensure the GitHub repository exists:
+   git@github.com:satzz07/clearing-engine.git
+2. Ensure your SSH key is added to the satzz07 GitHub account
+3. Test SSH auth:
+   ssh -T git@github.com
+4. Push:
+   git push -u origin main
 
-Optional per-repo credential isolation:
-  You can store credentials separately for this repo by running:
-    git config --local credential.helper store
-  Then the token used for this repo will be stored and reused for this repo's host operations.
-
-Repository points to:
-  https://github.com/satzz07/clearing-engine.git
+Verification for this repo:
+  git remote -v
+  git config --local --get user.name
+  git config --local --get user.email
 
 This script only changes .git/config in the current folder.
 EOF
