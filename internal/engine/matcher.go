@@ -7,8 +7,8 @@ import (
 	"sync"
 
 	"github.com/google/uuid"
-	"github.com/sathvikallundi/clearing-engine/internal/models"
-	"github.com/sathvikallundi/clearing-engine/internal/store"
+	"github.com/satzz07/clearing-engine/internal/models"
+	"github.com/satzz07/clearing-engine/internal/store"
 )
 
 // MatchingEngine handles order matching across multiple symbols

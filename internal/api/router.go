@@ -2,11 +2,11 @@ package api
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/sathvikallundi/clearing-engine/internal/api/handler"
-	"github.com/sathvikallundi/clearing-engine/internal/api/middleware"
-	"github.com/sathvikallundi/clearing-engine/internal/engine"
-	"github.com/sathvikallundi/clearing-engine/internal/settlement"
-	"github.com/sathvikallundi/clearing-engine/internal/store"
+	"github.com/satzz07/clearing-engine/internal/api/handler"
+	"github.com/satzz07/clearing-engine/internal/api/middleware"
+	"github.com/satzz07/clearing-engine/internal/engine"
+	"github.com/satzz07/clearing-engine/internal/settlement"
+	"github.com/satzz07/clearing-engine/internal/store"
 )
 
 // Router holds all dependencies for API routing

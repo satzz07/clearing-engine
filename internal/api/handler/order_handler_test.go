@@ -11,8 +11,8 @@ import (
 	"github.com/google/uuid"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
-	"github.com/sathvikallundi/clearing-engine/internal/api/handler"
-	"github.com/sathvikallundi/clearing-engine/internal/models"
+	"github.com/satzz07/clearing-engine/internal/api/handler"
+	"github.com/satzz07/clearing-engine/internal/models"
 	"github.com/shopspring/decimal"
 )
 

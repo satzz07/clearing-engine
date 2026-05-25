@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
-	"github.com/sathvikallundi/clearing-engine/internal/models"
+	"github.com/satzz07/clearing-engine/internal/models"
 	"github.com/shopspring/decimal"
 )
 

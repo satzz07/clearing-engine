@@ -5,9 +5,9 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/sathvikallundi/clearing-engine/internal/engine"
-	"github.com/sathvikallundi/clearing-engine/internal/models"
-	"github.com/sathvikallundi/clearing-engine/internal/store"
+	"github.com/satzz07/clearing-engine/internal/engine"
+	"github.com/satzz07/clearing-engine/internal/models"
+	"github.com/satzz07/clearing-engine/internal/store"
 )
 
 // SystemHandler handles system-related HTTP requests

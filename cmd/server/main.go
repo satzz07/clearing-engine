@@ -12,10 +12,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
-	"github.com/sathvikallundi/clearing-engine/internal/api"
-	"github.com/sathvikallundi/clearing-engine/internal/engine"
-	"github.com/sathvikallundi/clearing-engine/internal/settlement"
-	"github.com/sathvikallundi/clearing-engine/internal/store"
+	"github.com/satzz07/clearing-engine/internal/api"
+	"github.com/satzz07/clearing-engine/internal/engine"
+	"github.com/satzz07/clearing-engine/internal/settlement"
+	"github.com/satzz07/clearing-engine/internal/store"
 )
 
 func main() {
