@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clearing-engine
+  namespace: clearing-engine
+  labels:
+    app: clearing-engine
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: clearing-engine
+  template:
+    metadata:
+      labels:
+        app: clearing-engine
+    spec:
+      containers:
+      - name: clearing-engine
+        image: clearing-engine:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: PORT
+          value: "8080"
+        - name: GIN_MODE
+          value: "release"
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: clearing-engine-config
+              key: db_host
+        - name: DB_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: clearing-engine-config
+              key: db_port
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: clearing-engine-secrets
+              key: db_user
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: clearing-engine-secrets
+              key: db_password
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: clearing-engine-config
+              key: db_name
+        - name: DB_SSLMODE
+          value: "disable"
+        - name: DB_MAX_CONNECTIONS
+          value: "25"
+        - name: DB_MAX_IDLE_CONNECTIONS
+          value: "5"
+        - name: DB_CONNECTION_MAX_LIFETIME
+          value: "5m"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+
+# Made with Bob

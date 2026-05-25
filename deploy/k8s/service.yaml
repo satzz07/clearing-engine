@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: clearing-engine-service
+  namespace: clearing-engine
+  labels:
+    app: clearing-engine
+spec:
+  type: LoadBalancer
+  selector:
+    app: clearing-engine
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP
+  sessionAffinity: None
+
+# Made with Bob

@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: clearing-engine-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: clearing_engine
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - clearing-network
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: clearing-engine-app
+    environment:
+      PORT: 8080
+      GIN_MODE: release
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: clearing_engine
+      DB_SSLMODE: disable
+      DB_MAX_CONNECTIONS: 25
+      DB_MAX_IDLE_CONNECTIONS: 5
+      DB_CONNECTION_MAX_LIFETIME: 5m
+      LOG_LEVEL: info
+      ENABLE_CORS: "true"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - clearing-network
+    restart: unless-stopped
+
+  migrate:
+    image: migrate/migrate:latest
+    container_name: clearing-engine-migrate
+    volumes:
+      - ../migrations:/migrations
+    command: [
+      "-path", "/migrations",
+      "-database", "postgresql://postgres:postgres@postgres:5432/clearing_engine?sslmode=disable",
+      "up"
+    ]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - clearing-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  clearing-network:
+    driver: bridge
+
+# Made with Bob

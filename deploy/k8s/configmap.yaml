@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: clearing-engine-config
+  namespace: clearing-engine
+data:
+  db_host: "postgres-service"
+  db_port: "5432"
+  db_name: "clearing_engine"
+  log_level: "info"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: clearing-engine-secrets
+  namespace: clearing-engine
+type: Opaque
+stringData:
+  db_user: "postgres"
+  db_password: "postgres"
+
+# Made with Bob
